@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResNet Image Classifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="card">
+            <div class="card-header">
+                <h1>ResNet Image Classifier</h1>
+                <p class="subtitle">Upload any image and get real-time AI predictions<br>powered by ImageNet pretrained weights</p>
+            </div>
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <div class="upload-area">
+                    <input type="file" name="image" accept="image/*" required id="file-input">
+                    <!-- <div class="upload-icon-tile">📸</div> -->
+                    <p>Drag & drop or <b>browse</b> your image</p>
+                    <p class="upload-hint">PNG · JPG · JPEG · WEBP</p>
+                    <div id="file-name"></div>
+                </div>
+                <button type="submit" class="btn">Predict</button>
+            </form>
+
+            {% if image_path or prediction %}
+            <div class="divider"><hr><span class="divider-text">Results</span><hr></div>
+            {% endif %}
+
+            {% if image_path %}
+            <div class="preview-section">
+                <p class="section-label">📷 &nbsp;Uploaded Image</p>
+                <div class="img-wrap">
+                    <img src="{{ image_path }}" alt="Uploaded image">
+                </div>
+            </div>
+            {% endif %}
+
+            {% if prediction %}
+            <div class="result-box">
+                <div class="result-top">
+                    <div class="result-chip"><span class="result-chip-dot"></span>Top Prediction</div>
+                </div>
+                <div class="prediction-text">{{ prediction }}</div>
+                <p class="prediction-sub">Identified by ResNet · ImageNet1K V2 weights</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('file-input').addEventListener('change', function () {
+            const f = this.files[0];
+            if (!f) return;
+            document.getElementById('file-name').textContent = `📎  ${f.name}`;
+        });
+    </script>
+</body>
+</html>
